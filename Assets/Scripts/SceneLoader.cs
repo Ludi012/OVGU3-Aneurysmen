@@ -1,6 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
 public class SceneLoader : MonoBehaviour
 {
     public void LoadIntro()
@@ -40,7 +44,11 @@ public class SceneLoader : MonoBehaviour
 
     public void ExitGame()
     {
-        Application.Quit();
+        #if UNITY_EDITOR
+            EditorApplication.isPlaying = false;
+        #else
+            Application.Quit();
+        #endif
     }
 }
 
